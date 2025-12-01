@@ -78,13 +78,12 @@ class TrafficSignModel:
 
         # --- CASO 2: MODO REAL (Si hay modelo) ---
         try:
-            # Preprocesamiento
-            img = image.load_img(image_path, target_size=(30, 30))
+   
+            img = image.load_img(image_path, target_size=(48, 48))
             img_array = image.img_to_array(img)
             img_array = np.expand_dims(img_array, axis=0)
             img_array = img_array / 255.0
 
-            # Predicción
             predictions = self.model.predict(img_array)
             class_id = np.argmax(predictions)
             confidence = np.max(predictions)
