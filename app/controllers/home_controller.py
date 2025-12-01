@@ -1,13 +1,13 @@
 from flask import Blueprint, render_template, request, current_app
 from werkzeug.utils import secure_filename
 import os
-from app.models.traffic_model import TrafficSignModel
+# CORRECCIÓN: El nombre del módulo debe ser exacto (TrafficSignModel con mayúsculas)
+from app.models.TrafficSignModel import TrafficSignModel
 
-# Definir el Blueprint
-home_bp = Blueprint('home', __name__)
+# Definir el Blueprint indicando la carpeta de vistas correcta
+home_bp = Blueprint('home', __name__, template_folder='../views')
 
-# Instanciar el modelo UNA SOLA VEZ al iniciar la app
-# Esto evita cargarlo en cada petición, lo cual sería muy lento.
+# Instanciar el modelo
 traffic_model = TrafficSignModel()
 
 @home_bp.route('/', methods=['GET', 'POST'])
@@ -26,20 +26,18 @@ def index():
             return render_template('index.html', error="Nombre de archivo vacío")
 
         if file:
-            # Guardar archivo de forma segura
             filename = secure_filename(file.filename)
             upload_folder = os.path.join(current_app.root_path, 'static/uploads')
             
-            # Crear carpeta si no existe
             os.makedirs(upload_folder, exist_ok=True)
             
             filepath = os.path.join(upload_folder, filename)
             file.save(filepath)
 
-            # --- LLAMADA AL MODELO MVC ---
+            # Llamada al modelo
             prediction, confidence = traffic_model.predecir(filepath)
             
-            # Ruta relativa para mostrar en HTML
+            # Ruta relativa para HTML
             img_url = f"static/uploads/{filename}"
 
     return render_template('index.html', 
