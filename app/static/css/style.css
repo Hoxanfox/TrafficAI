@@ -1,0 +1,269 @@
+/* --- ESTILOS MODERNOS (GLASSMORPHISM) --- */
+:root {
+    --primary: #6c5ce7;
+    --secondary: #a29bfe;
+    --accent: #00cec9;
+    --dark: #2d3436;
+    --light: #dfe6e9;
+    --white: #ffffff;
+    --danger: #ff7675;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--dark);
+    overflow-x: hidden;
+}
+
+.container {
+    width: 100%;
+    max-width: 450px;
+    padding: 20px;
+}
+
+/* Tarjeta de Cristal */
+.card {
+    background: rgba(255, 255, 255, 0.90);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-radius: 24px;
+    padding: 40px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+    text-align: center;
+    border: 1px solid rgba(255,255,255,0.4);
+    transition: transform 0.3s ease;
+}
+
+.header {
+    margin-bottom: 30px;
+}
+
+.header h1 {
+    margin: 10px 0 5px;
+    color: var(--primary);
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.header p {
+    margin: 0;
+    color: #636e72;
+    font-size: 0.9rem;
+}
+
+.logo-icon {
+    font-size: 3.5rem;
+    background: -webkit-linear-gradient(45deg, var(--secondary), var(--primary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 15px;
+    filter: drop-shadow(0 5px 15px rgba(108, 92, 231, 0.3));
+}
+
+/* Área de carga (Drag & Drop) */
+.upload-area {
+    border: 2px dashed #b2bec3;
+    border-radius: 18px;
+    padding: 30px 20px;
+    margin-bottom: 20px;
+    cursor: pointer;
+    position: relative;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    background: rgba(255, 255, 255, 0.5);
+}
+
+.upload-area:hover {
+    border-color: var(--primary);
+    background-color: rgba(240, 243, 255, 0.8);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+}
+
+/* --- CLASE NUEVA PARA JS: Cuando arrastras un archivo encima --- */
+.upload-area.highlight {
+    border-color: var(--accent);
+    background-color: rgba(0, 206, 201, 0.1);
+    transform: scale(1.02);
+}
+
+.upload-area input {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    cursor: pointer;
+    z-index: 10;
+}
+
+.upload-content i {
+    font-size: 2.5rem;
+    color: #b2bec3;
+    margin-bottom: 15px;
+    transition: color 0.3s;
+}
+
+.upload-area:hover .upload-content i,
+.upload-area.highlight .upload-content i {
+    color: var(--primary);
+}
+
+.upload-content p {
+    margin: 0;
+    font-size: 0.95rem;
+    color: #636e72;
+}
+
+/* Previsualización */
+.preview-container {
+    margin-top: 20px;
+    display: none;
+    position: relative;
+}
+
+/* Previsualización (Resultado Flask) */
+.result-preview-container {
+    margin-top: 20px;
+    position: relative;
+    display: inline-block;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+
+.result-preview-container img, 
+.preview-container img {
+    max-width: 180px;
+    display: block;
+    border-radius: 15px;
+}
+
+/* Botón Principal */
+.btn-predict {
+    background: linear-gradient(90deg, var(--primary) 0%, #a29bfe 100%);
+    color: white;
+    border: none;
+    padding: 14px 35px;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s;
+    width: 100%;
+    margin-top: 10px;
+    box-shadow: 0 10px 20px rgba(108, 92, 231, 0.3);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.btn-predict:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 15px 30px rgba(108, 92, 231, 0.4);
+}
+
+/* Mensajes y Alertas */
+.alert-error {
+    color: var(--danger);
+    background: rgba(255, 118, 117, 0.1);
+    padding: 10px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    margin-bottom: 15px;
+    border: 1px solid rgba(255, 118, 117, 0.3);
+}
+
+/* Caja de Resultados */
+.result-box {
+    margin-top: 30px;
+    padding-top: 25px;
+    border-top: 1px solid rgba(0,0,0,0.05);
+    animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.prediction-title {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    color: #636e72;
+    letter-spacing: 1.5px;
+    margin-bottom: 5px;
+}
+
+.prediction-value {
+    font-size: 1.8rem;
+    color: var(--dark);
+    margin: 0 0 20px 0;
+    font-weight: 700;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Barras de Estadística */
+.stats-container {
+    text-align: left;
+    background: rgba(255,255,255,0.5);
+    padding: 15px;
+    border-radius: 12px;
+}
+
+.stat-row {
+    margin-bottom: 10px;
+}
+
+.stat-header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    margin-bottom: 5px;
+    font-weight: 500;
+}
+
+.progress-bg {
+    background: #dfe6e9;
+    border-radius: 10px;
+    height: 8px;
+    width: 100%;
+    overflow: hidden;
+}
+
+.progress-fill {
+    background: var(--accent);
+    height: 100%;
+    border-radius: 10px;
+    transition: width 1s ease-out;
+}
+
+/* Spinner de Carga */
+.loader-overlay {
+    display: none;
+}
+
+.loader {
+    width: 40px;
+    height: 40px;
+    margin: 20px auto;
+    border: 4px solid rgba(108, 92, 231, 0.2);
+    border-radius: 50%;
+    border-top-color: var(--primary);
+    animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes slideUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+@media (max-width: 480px) {
+    .card { padding: 30px 20px; }
+    .logo-icon { font-size: 2.5rem; }
+    .header h1 { font-size: 1.5rem; }
+}
